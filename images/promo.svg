@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#111"/>
+  <circle cx="200" cy="300" r="150" fill="#e94560" opacity="0.1"/>
+  <circle cx="600" cy="200" r="100" fill="#533483" opacity="0.15"/>
+  <rect x="150" y="180" width="200" height="140" rx="8" fill="#222" stroke="#444"/>
+  <rect x="165" y="195" width="170" height="110" rx="2" fill="#1a6fb5"/>
+  <rect x="400" y="220" width="250" height="160" rx="8" fill="#222" stroke="#444"/>
+  <rect x="415" y="235" width="220" height="130" rx="2" fill="#0d4f8b"/>
+  <text x="400" y="480" text-anchor="middle" fill="#e94560" font-family="sans-serif" font-size="28" font-weight="bold">SALE</text>
+  <text x="400" y="520" text-anchor="middle" fill="#888" font-family="sans-serif" font-size="16">UP TO 30% OFF</text>
+</svg>

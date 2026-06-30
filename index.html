@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TECHMART — IT 전문 쇼핑몰</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 상단 배너 -->
+  <div class="top-banner" id="topBanner">
+    <p>신규 회원 가입 시 <strong>10% 할인</strong> · 5만원 이상 무료 배송</p>
+    <button class="banner-close" id="bannerClose" aria-label="배너 닫기">&times;</button>
+  </div>
+
+  <!-- 헤더 -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a href="#" class="logo">TECHMART</a>
+
+      <nav class="nav" id="nav">
+        <ul class="nav-list">
+          <li><a href="#new">신상품</a></li>
+          <li><a href="#laptop">노트북</a></li>
+          <li><a href="#desktop">데스크톱</a></li>
+          <li><a href="#peripheral">주변기기</a></li>
+          <li><a href="#sale">세일</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchBtn" aria-label="검색">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="loginBtn" aria-label="로그인">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-7 8-7s8 3 8 7"/>
+          </svg>
+        </button>
+        <button class="icon-btn cart-btn" id="cartBtn" aria-label="장바구니">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 6h15l-1.5 9H7.5L6 6z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>
+          </svg>
+          <span class="cart-count hidden" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 모바일 메뉴 오버레이 -->
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <main>
+    <!-- 히어로 섹션 -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-tag">2026 신상품(New Arrivals)</span>
+        <h1>최신 IT 기기를<br>한곳에서</h1>
+        <p>노트북, 데스크톱, 모니터, 주변기기까지- 최적의 업무와 게임 제품을 만나보세요.</p>
+        <div class="hero-buttons">
+          <a href="#new" class="btn btn-primary">신상품 보기</a>
+          <a href="#sale" class="btn btn-outline">세일 상품</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=80" alt="노트북과 개발 환경">
+      </div>
+    </section>
+
+    <!-- 카테고리 -->
+    <section class="categories" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <h2>카테고리</h2>
+          <a href="#" class="view-all">전체 보기 →</a>
+        </div>
+        <div class="category-grid">
+          <a href="#laptop" class="category-card category-large" id="laptop">
+            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800&q=80" alt="노트북">
+            <div class="category-info">
+              <span>Laptop</span>
+              <h3>노트북</h3>
+            </div>
+          </a>
+          <a href="#desktop" class="category-card" id="desktop">
+            <img src="https://images.unsplash.com/photo-1587831990711-23caac144427?w=600&q=80" alt="데스크톱">
+            <div class="category-info">
+              <span>Desktop</span>
+              <h3>데스크톱</h3>
+            </div>
+          </a>
+          <a href="#peripheral" class="category-card" id="peripheral">
+            <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?w=600&q=80" alt="주변기기">
+            <div class="category-info">
+              <span>Peripherals</span>
+              <h3>주변기기</h3>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 신상품 -->
+    <section class="products" id="new">
+      <div class="container">
+        <div class="section-header">
+          <h2>신상품</h2>
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">전체</button>
+            <button class="filter-tab" data-filter="laptop">노트북</button>
+            <button class="filter-tab" data-filter="desktop">데스크톱</button>
+            <button class="filter-tab" data-filter="peripheral">주변기기</button>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid">
+          <article class="product-card" data-category="laptop" data-id="p1" data-name="ProBook 16 울트라북" data-price="1890000">
+            <div class="product-image">
+              <img src="images/product-laptop.svg" alt="울트라북 노트북">
+              <span class="badge badge-new">NEW</span>
+              <button class="wishlist-btn" aria-label="찜하기">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 21s-8-4.5-8-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-8 11-8 11z"/>
+                </svg>
+              </button>
+            </div>
+            <div class="product-info">
+              <h3>ProBook 16 울트라북</h3>
+              <p class="product-spec">Intel Core i7 · 16GB · 512GB SSD</p>
+              <p class="product-price">₩1,890,000</p>
+              <button class="btn btn-cart">장바구니 담기</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="desktop" data-id="p2" data-name="PowerStation 게이밍 PC" data-price="2490000">
+            <div class="product-image">
+              <img src="images/product-desktop.svg" alt="게이밍 데스크톱 PC">
+              <span class="badge badge-new">NEW</span>
+              <button class="wishlist-btn" aria-label="찜하기">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 21s-8-4.5-8-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-8 11-8 11z"/>
+                </svg>
+              </button>
+            </div>
+            <div class="product-info">
+              <h3>PowerStation 게이밍 PC</h3>
+              <p class="product-spec">Ryzen 7 · RTX 4070 · 32GB RAM</p>
+              <p class="product-price">₩2,490,000</p>
+              <button class="btn btn-cart">장바구니 담기</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="peripheral" data-id="p3" data-name='Vision 27" 4K 모니터' data-price="649000">
+            <div class="product-image">
+              <img src="images/product-monitor.svg" alt="27인치 모니터">
+              <button class="wishlist-btn" aria-label="찜하기">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 21s-8-4.5-8-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-8 11-8 11z"/>
+                </svg>
+              </button>
+            </div>
+            <div class="product-info">
+              <h3>Vision 27" 4K 모니터</h3>
+              <p class="product-spec">IPS · 144Hz · USB-C</p>
+              <p class="product-price">₩649,000</p>
+              <button class="btn btn-cart">장바구니 담기</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="peripheral" data-id="p4" data-name="ErgoFlow 무선 마우스" data-price="75650">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500&q=80" alt="무선 마우스">
+              <span class="badge badge-sale">-15%</span>
+              <button class="wishlist-btn" aria-label="찜하기">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 21s-8-4.5-8-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-8 11-8 11z"/>
+                </svg>
+              </button>
+            </div>
+            <div class="product-info">
+              <h3>ErgoFlow 무선 마우스</h3>
+              <p class="product-spec">인체공학 · 2,400 DPI · 블루투스</p>
+              <p class="product-price"><span class="price-original">₩89,000</span> ₩75,650</p>
+              <button class="btn btn-cart">장바구니 담기</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 프로모션 배너 -->
+    <section class="promo" id="sale">
+      <div class="promo-inner">
+        <div class="promo-text">
+          <span class="promo-tag">Limited Offer</span>
+          <h2>IT 기기 특가 세일<br>최대 30% OFF</h2>
+          <p>6월 30일까지 · 노트북·모니터 추가 5% 쿠폰</p>
+          <a href="#" class="btn btn-light">세일 보러가기</a>
+        </div>
+        <div class="promo-image">
+          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80" alt="IT 기기 세일 프로모션">
+        </div>
+      </div>
+    </section>
+
+    <!-- 뉴스레터 -->
+    <section class="newsletter">
+      <div class="container">
+        <div class="newsletter-box">
+          <h2>뉴스레터 구독</h2>
+          <p>신제품 출시 소식과 IT 기기 특가 할인을 가장 먼저 받아보세요.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="이메일 주소를 입력하세요" required aria-label="이메일">
+            <button type="submit" class="btn btn-primary">구독하기</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">TECHMART</a>
+          <p>최신 IT 기기를 합리적인 가격에.</p>
+        </div>
+        <div class="footer-links">
+          <h4>쇼핑</h4>
+          <ul>
+            <li><a href="#new">신상품</a></li>
+            <li><a href="#laptop">노트북</a></li>
+            <li><a href="#desktop">데스크톱</a></li>
+            <li><a href="#peripheral">주변기기</a></li>
+            <li><a href="#sale">세일</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>고객지원</h4>
+          <ul>
+            <li><a href="#">배송 안내</a></li>
+            <li><a href="#">A/S 안내</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">1:1 문의</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>회사</h4>
+          <ul>
+            <li><a href="#">회사 소개</a></li>
+            <li><a href="#">오프라인 매장</a></li>
+            <li><a href="#">채용</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 TECHMART. All rights reserved.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="YouTube">YT</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 패널 오버레이 -->
+  <div class="panel-overlay" id="panelOverlay"></div>
+
+  <!-- 검색 패널 -->
+  <aside class="panel search-panel" id="searchPanel" role="dialog" aria-labelledby="searchTitle" aria-hidden="true">
+    <div class="panel-header">
+      <h2 id="searchTitle">상품 검색</h2>
+      <button class="panel-close" data-close-panel aria-label="닫기">&times;</button>
+    </div>
+    <div class="panel-body">
+      <form class="search-form" id="searchForm">
+        <input type="search" id="searchInput" placeholder="노트북, 모니터, 마우스..." autocomplete="off" aria-label="검색어">
+        <button type="submit" class="btn btn-primary">검색</button>
+      </form>
+      <ul class="search-results" id="searchResults"></ul>
+    </div>
+  </aside>
+
+  <!-- 로그인 패널 -->
+  <aside class="panel login-panel" id="loginPanel" role="dialog" aria-labelledby="loginTitle" aria-hidden="true">
+    <div class="panel-header">
+      <h2 id="loginTitle">로그인</h2>
+      <button class="panel-close" data-close-panel aria-label="닫기">&times;</button>
+    </div>
+    <div class="panel-body">
+      <div id="loginFormWrap">
+        <!-- 로그인 -->
+        <div id="authLoginView" class="auth-view">
+          <form class="login-form" id="loginForm">
+            <label class="form-field">
+              <span>이메일</span>
+              <input type="email" id="loginEmail" placeholder="example@email.com" required>
+            </label>
+            <label class="form-field">
+              <span>비밀번호</span>
+              <input type="password" id="loginPassword" placeholder="비밀번호 입력" required minlength="4">
+            </label>
+            <button type="submit" class="btn btn-primary btn-full">로그인</button>
+          </form>
+          <div class="auth-links">
+            <button type="button" class="auth-link" data-auth-view="signup">회원가입</button>
+            <span class="auth-divider" aria-hidden="true">|</span>
+            <button type="button" class="auth-link" data-auth-view="findId">아이디 찾기</button>
+            <span class="auth-divider" aria-hidden="true">|</span>
+            <button type="button" class="auth-link" data-auth-view="findPassword">비밀번호 찾기</button>
+          </div>
+        </div>
+
+        <!-- 회원가입 -->
+        <div id="authSignupView" class="auth-view hidden">
+          <form class="login-form" id="signupForm">
+            <label class="form-field">
+              <span>이름</span>
+              <input type="text" id="signupName" placeholder="이름 입력" required>
+            </label>
+            <label class="form-field">
+              <span>이메일</span>
+              <input type="email" id="signupEmail" placeholder="example@email.com" required>
+            </label>
+            <label class="form-field">
+              <span>휴대폰 번호</span>
+              <input type="tel" id="signupPhone" placeholder="010-0000-0000" required pattern="[0-9\-]+">
+            </label>
+            <label class="form-field">
+              <span>비밀번호</span>
+              <input type="password" id="signupPassword" placeholder="4자 이상" required minlength="4">
+            </label>
+            <label class="form-field">
+              <span>비밀번호 확인</span>
+              <input type="password" id="signupPasswordConfirm" placeholder="비밀번호 재입력" required minlength="4">
+            </label>
+            <button type="submit" class="btn btn-primary btn-full">가입하기</button>
+          </form>
+          <button type="button" class="auth-back" data-auth-view="login">← 로그인으로 돌아가기</button>
+        </div>
+
+        <!-- 아이디 찾기 -->
+        <div id="authFindIdView" class="auth-view hidden">
+          <p class="auth-desc">가입 시 등록한 이름과 휴대폰 번호로 아이디를 찾을 수 있습니다.</p>
+          <form class="login-form" id="findIdForm">
+            <label class="form-field">
+              <span>이름</span>
+              <input type="text" id="findIdName" placeholder="이름 입력" required>
+            </label>
+            <label class="form-field">
+              <span>휴대폰 번호</span>
+              <input type="tel" id="findIdPhone" placeholder="010-0000-0000" required>
+            </label>
+            <button type="submit" class="btn btn-primary btn-full">아이디 찾기</button>
+          </form>
+          <div class="auth-result hidden" id="findIdResult"></div>
+          <button type="button" class="auth-back" data-auth-view="login">← 로그인으로 돌아가기</button>
+        </div>
+
+        <!-- 비밀번호 찾기 -->
+        <div id="authFindPasswordView" class="auth-view hidden">
+          <p class="auth-desc">가입 정보 확인 후 새 비밀번호를 설정할 수 있습니다.</p>
+          <form class="login-form" id="findPasswordForm">
+            <label class="form-field">
+              <span>이메일</span>
+              <input type="email" id="findPasswordEmail" placeholder="example@email.com" required>
+            </label>
+            <label class="form-field">
+              <span>이름</span>
+              <input type="text" id="findPasswordName" placeholder="이름 입력" required>
+            </label>
+            <label class="form-field">
+              <span>휴대폰 번호</span>
+              <input type="tel" id="findPasswordPhone" placeholder="010-0000-0000" required>
+            </label>
+            <label class="form-field">
+              <span>새 비밀번호</span>
+              <input type="password" id="findPasswordNew" placeholder="4자 이상" required minlength="4">
+            </label>
+            <button type="submit" class="btn btn-primary btn-full">비밀번호 재설정</button>
+          </form>
+          <button type="button" class="auth-back" data-auth-view="login">← 로그인으로 돌아가기</button>
+        </div>
+      </div>
+      <div id="loginUserWrap" class="hidden">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <div>
+            <p class="user-greeting">안녕하세요!</p>
+            <p class="user-email" id="userEmailDisplay"></p>
+          </div>
+        </div>
+        <ul class="user-menu">
+          <li><a href="#new">주문 내역</a></li>
+          <li><a href="#new">찜 목록</a></li>
+          <li><a href="#">회원 정보</a></li>
+        </ul>
+        <button type="button" class="btn btn-outline btn-full" id="logoutBtn">로그아웃</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 장바구니 패널 -->
+  <aside class="panel cart-panel" id="cartPanel" role="dialog" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="panel-header">
+      <h2 id="cartTitle">장바구니 <span class="cart-panel-count" id="cartPanelCount">(0)</span></h2>
+      <button class="panel-close" data-close-panel aria-label="닫기">&times;</button>
+    </div>
+    <div class="panel-body cart-body">
+      <ul class="cart-list" id="cartList"></ul>
+      <p class="cart-empty" id="cartEmpty">장바구니가 비어 있습니다.</p>
+      <div class="cart-footer" id="cartFooter">
+        <div class="cart-total">
+          <span>합계</span>
+          <strong id="cartTotal">₩0</strong>
+        </div>
+        <button type="button" class="btn btn-primary btn-full" id="checkoutBtn">주문하기</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 토스트 알림 -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
